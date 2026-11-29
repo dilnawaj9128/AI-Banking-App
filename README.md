@@ -1,4 +1,4 @@
-#. 🏦 AUREX — AI Banking App
+# 🏦 AUREX — AI Banking App
 
 A full-stack AI-powered banking application with complete DevOps pipeline
 
@@ -61,6 +61,24 @@ docker-compose up -d
 # Frontend → http://localhost:3000
 # Backend  → http://localhost:5000
 ```
+
+### Local setup notes
+
+- Docker Engine and Docker Compose are required. The Compose file builds the frontend and backend locally and starts MongoDB 7 with the named `mongo-data` volume.
+- The current frontend Dockerfile contains an invalid `ARG ARG VITE_API_URL=/api` declaration; correct it to `ARG VITE_API_URL=/api` before attempting a local build.
+- The Compose frontend build argument currently targets a remote API. For local use, set `VITE_API_URL` to `/api` in the Compose build arguments and rebuild the frontend. Nginx proxies `/api/` requests to `bankapp-backend:5000` on the Compose network.
+- Replace development JWT credentials before exposing the application outside a local test environment.
+
+After addressing the build configuration above, check the running services:
+
+```bash
+docker compose up -d --build
+docker compose ps
+curl -f http://localhost:3000/health
+curl -f http://localhost:5000/health
+```
+
+The frontend health endpoint checks Nginx availability, not database or backend readiness. The backend health endpoint is also used by the Compose health check. Stop the stack with `docker compose down`; avoid `-v` if you want to retain the MongoDB volume.
 
 ## ☸️ Deploy to Kubernetes
 
