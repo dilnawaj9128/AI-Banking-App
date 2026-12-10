@@ -78,7 +78,7 @@ curl -f http://localhost:3000/health
 curl -f http://localhost:5000/health
 ```
 
-The frontend health endpoint checks Nginx availability, not database or backend readiness. The backend health endpoint is also used by the Compose health check. Stop the stack with `docker compose down`; avoid `-v` if you want to retain the MongoDB volume.
+The frontend health endpoint checks Nginx availability, not database or backend readiness. The backend health endpoint is also used by the Compose health check. It returns `{"status":"OK","service":"AI-BankApp"}` from both `/health` and `/api/health`; neither route checks MongoDB connectivity. Stop the stack with `docker compose down`; avoid `-v` if you want to retain the MongoDB volume.
 
 ## ☸️ Deploy to Kubernetes
 
@@ -124,7 +124,7 @@ sudo chown -R jenkins:jenkins /var/lib/jenkins/.kube
 ```
 AI-Banking-App/
 ├── backend/
-│   ├── index.js            # Express API
+│   ├── server.js           # Express API
 │   └── Dockerfile
 ├── frontend/
 │   ├── src/                # React app
